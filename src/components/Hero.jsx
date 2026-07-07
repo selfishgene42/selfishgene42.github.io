@@ -5,7 +5,7 @@ export default function Hero() {
   const typedRef = useRef(null);
 
   useTyped(typedRef, {
-    strings: ['Analyst', 'Developer', 'Maker'],
+    strings: ['a Software Engineer', 'an Integration Analyst', 'an IoT Developer'],
     loop: true,
     typeSpeed: 100,
     backSpeed: 50,

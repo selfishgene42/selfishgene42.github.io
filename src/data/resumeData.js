@@ -4,13 +4,13 @@ export const education = [
     period: '2016 - 2020',
     subtitle: 'Bachelor of Computer Engineering',
     description:
-      'Computer engineering student minor in Intelligent Embedded Systems graduated on August 2020 with GPA 3.1',
+      'Graduated with a specialization in Intelligent Embedded Systems (GPA: 3.1). Coursework focused on microcontroller programming, IoT systems, and machine learning.',
   },
   {
     title: 'SMAN 54 Jakarta',
     period: '2013 - 2016',
     description:
-      'Science student and head of application technology department.',
+      'Science track student. Served as Head of the Application Technology Department.',
   },
 ];
 
@@ -18,12 +18,12 @@ export const experience = [
   {
     title: 'Accenture',
     period: 'Nov 2021 - Present',
-    subtitle: 'Business & Integration Arch Analyst',
+    subtitle: 'Business & Integration Architecture Analyst',
     responsibilities: [
-      'Analyzed incident progress and system enhancements for patterns and trends.',
-      'Utilized log data to visualize system insights through graphs and charts.',
-      'Ensured smooth client migration from on-premises to cloud infrastructure.',
-      'Conducted on revamp the platform by modernizing API gateway, messaging protocol, data caching and storage solution.',
+      'Analyzed incident trends and system enhancement patterns to identify areas for optimization and proactive resolution.',
+      'Developed data visualizations using log analytics to provide actionable system performance insights.',
+      'Managed end-to-end client migrations from on-premises infrastructure to cloud environments, ensuring minimal downtime.',
+      'Led platform modernization initiatives, including API gateway upgrades, messaging protocol optimization, and data caching and storage architecture improvements.',
     ],
   },
   {
@@ -31,9 +31,9 @@ export const experience = [
     period: 'April 2021 - Sep 2021',
     subtitle: 'IoT Developer',
     responsibilities: [
-      'Designed a hardware for replace the existing device reduce 40% cost without compromising quality.',
-      'Revamp the backend and firmware of device with newest protocol so can reduce latency data transfer without compromising data integrity.',
-      'Optimize code for 32-bit architectures, leveraging their capabilities for improved performance.',
+      'Redesigned hardware architecture for existing devices, achieving a 40% cost reduction while maintaining quality and performance standards.',
+      'Revamped backend services and device firmware with updated communication protocols, reducing data transfer latency without compromising integrity.',
+      'Optimized embedded software for 32-bit microcontroller architectures to maximize processing efficiency.',
     ],
   },
   {
@@ -41,39 +41,40 @@ export const experience = [
     period: 'Jun 2019 - Feb 2020',
     subtitle: 'Renewable Energy Field Engineer Intern',
     responsibilities: [
-      'Perform measurements and collect data on electrical systems, utilizing my expertise to translate this data into valuable information. Additionally, specialize in the design and installation of solar power systems.',
+      'Conducted electrical system measurements and translated raw data into actionable engineering insights.',
+      'Contributed to the design and installation of on-grid solar power systems for residential and commercial clients.',
     ],
   },
   {
     title: 'SMAN 59 Jakarta',
     period: 'Aug 2017 - Dec 2019',
-    subtitle: 'Robotic Trainer',
+    subtitle: 'Robotics Instructor',
     responsibilities: [
-      'Taught basic robotics engineering to high school students, including electrical board design and microcontroller programming.',
+      'Taught foundational robotics engineering to high school students, covering circuit board design and microcontroller programming.',
     ],
   },
   {
     title: 'XL Axiata',
     period: 'Sep 2019',
-    subtitle: 'Mentor',
+    subtitle: 'Technical Mentor',
     responsibilities: [
-      'Gave a tutorial on how to use MQTT on XL IoT platform for participants in XL business solution.',
+      'Delivered a hands-on workshop on MQTT integration with the XL IoT platform for participants in the XL Business Solutions program.',
     ],
   },
   {
-    title: 'CEAFO 2017',
+    title: 'CEAFO 2017 — Bina Nusantara University',
     period: 'Sep 2017',
-    subtitle: 'Mentor',
+    subtitle: 'Technical Mentor',
     responsibilities: [
-      'CEAFO is an event held by the HIMTEK (Himpunan Mahasiswa Teknik Komputer) at Bina Nusantara University. Taught basic IoT to high school students, including Arduino basics and programming.',
+      'Mentored high school students in IoT fundamentals at the annual CEAFO event organized by HIMTEK (Computer Engineering Student Association), covering Arduino programming and sensor integration.',
     ],
   },
   {
     title: 'Indonesia Robotic Olympiad',
     period: '2015',
-    subtitle: 'Participant',
+    subtitle: 'Competitor — 2nd Place',
     responsibilities: [
-      'IRO 2015 held by Mikrobot got 2nd position in the high school category.',
+      'Achieved 2nd place in the high school category at IRO 2015, organized by Mikrobot.',
     ],
   },
 ];

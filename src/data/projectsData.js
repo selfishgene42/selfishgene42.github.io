@@ -5,15 +5,15 @@ const projects = [
     title: 'Holonomic Robot',
     Icon: FaRobot,
     description:
-      'A holonomic robot with 3 omni wheels using kiwi drive kinematic system, making robot movements more flexible and also controlled using nunchuck Nintendo connected via Bluetooth.',
+      'Three-wheeled omnidirectional robot utilizing kiwi drive kinematics for full-range motion control. Wirelessly operated via a Nintendo Nunchuck controller over Bluetooth.',
     repoUrl: 'https://github.com/arafdy/holonomicrorobot',
     delay: 0,
   },
   {
-    title: 'IOT ECG',
+    title: 'IoT ECG Monitor',
     Icon: FaHeartbeat,
     description:
-      'An electrocardiogram with MQTT messaging protocol. ECG data will plot graph to dashboard in realtime, so user or doctor can monitor patient anywhere and anytime.',
+      'Real-time electrocardiogram monitoring system built with MQTT messaging protocol. Streams live ECG data to a web dashboard, enabling remote patient monitoring for healthcare providers.',
     repoUrl: 'https://github.com/arafdy/esp32_ad8232',
     delay: 100,
   },
@@ -21,7 +21,7 @@ const projects = [
     title: 'MQTT Smart Home',
     Icon: FaHome,
     description:
-      'A smart home using MQTT as messaging protocol so this system has a small latency to control the house.',
+      'Home automation system leveraging MQTT as the messaging protocol to achieve low-latency device control and seamless inter-device communication.',
     repoUrl: null,
     delay: 200,
   },
@@ -29,7 +29,7 @@ const projects = [
     title: 'Smart Power Meter',
     Icon: FaDesktop,
     description:
-      'Power meter with dashboard can calculate power, voltage, and the cost of electricity. This device is usually used on on-grid solar systems so we can monitor and see how much saving we made.',
+      'IoT-enabled power monitoring device with a real-time dashboard for tracking voltage, power consumption, and electricity costs. Designed for on-grid solar installations to measure energy savings.',
     repoUrl: null,
     delay: 300,
   },
@@ -37,15 +37,15 @@ const projects = [
     title: 'Ultra Long Range Drone',
     Icon: FaHelicopter,
     description:
-      'Drones that are connected to the 4G data so that they can fly anywhere while getting data signals.',
+      '4G-connected drone system that eliminates traditional range limitations by utilizing cellular data networks for telemetry and control, enabling extended-range autonomous flights.',
     repoUrl: null,
     delay: 400,
   },
   {
-    title: 'Simple Face Recognition',
+    title: 'Face Recognition System',
     Icon: FaEye,
     description:
-      'A python script that can recognize human faces with KNN algorithm. Usually used for attendance, security door, etc.',
+      'Computer vision application implementing K-Nearest Neighbors (KNN) algorithm for facial recognition. Applicable to attendance tracking, access control, and security systems.',
     repoUrl: null,
     delay: 500,
   },

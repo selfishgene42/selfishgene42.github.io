@@ -11,20 +11,21 @@ export default function About() {
             <img src="/img/mainprofile.jpg" className="img-thumbnail" alt="profile picture" />
           </div>
           <div className="col-lg-8 pt-4 pt-lg-0 content" data-aos="fade-left">
-            <h3>Software Engineer &amp; Data Analyst.</h3>
+            <h3>Software Engineer &amp; Integration Analyst</h3>
             <p>
-              Well hello people, Rafdy&apos;s here. I graduated Binus University, in Bachelor of
-              Science in Computer Engineering with Intelligent Embedded Systems Concentration in
-              September 2020. I really love to build things in the terms of electrical and software
-              design! I&apos;ve always been dreaming of making robots since a kid. It&apos;s like
-              giving life to inanimate objects. I believe that in the future smart systems with
-              artificial intelligence will have a huge impact to people&apos;s life.
+              I am a Computer Engineering graduate from Binus University, specializing in
+              Intelligent Embedded Systems. With a strong foundation in both hardware and
+              software design, I am passionate about building smart systems that bridge the
+              gap between the physical and digital worlds. I firmly believe that artificial
+              intelligence and embedded technologies will continue to transform industries
+              and improve everyday life.
             </p>
             <p>
-              Now I work as Business and Integration Arch Analyst at IT Consultant in Jakarta.
-              Currently I&apos;m expanding my skill set on DevOps technologies like Kubernetes, AWS,
-              and other platform-related things. During my free time I enjoy learning full stack web
-              development and data science including machine learning and deep learning.
+              Currently, I serve as a Business and Integration Architecture Analyst at
+              Accenture in Jakarta, where I focus on system modernization, cloud migration,
+              and platform architecture. I am actively expanding my expertise in DevOps
+              technologies, including Kubernetes and AWS, while also pursuing full-stack web
+              development and data science in my personal time.
             </p>
           </div>
         </div>
