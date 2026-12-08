@@ -35,4 +35,4 @@ Single-page React app with component-per-section design. No router — sections 
 - No Bootstrap and no AOS. Layout uses CSS grid/flex; scroll-in animation is `data-reveal` + `useReveal`, with stagger via the `--reveal-delay` CSS variable. Animations (reveal, typing, smooth scroll) are disabled under `prefers-reduced-motion`.
 - Don't put `data-reveal` on an element that also has its own hover `transform`/`transition` (the transitions collide) — wrap it instead, as `Projects.jsx` does.
 - SEO/social meta tags (description, Open Graph, canonical) live in `index.html`; update them if the headline role changes.
-- Deployment: GitHub Actions workflow (`.github/workflows/deploy.yml`, Node 24) builds and deploys to GitHub Pages on push to `main`, or manually via "Run workflow". In GitHub repo Settings > Pages, source must be set to "GitHub Actions".
+- Deployment: GitHub Actions workflow (`.github/workflows/deploy.yml`, Node 24, separate `build` and `deploy` jobs — if a deploy fails, re-run only the failed job) builds and deploys to GitHub Pages on push to `main`, or manually via "Run workflow". In GitHub repo Settings > Pages, source must be set to "GitHub Actions".
