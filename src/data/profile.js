@@ -3,6 +3,8 @@ import { TbBrandDiscord, TbBrandGithub, TbBrandLinkedin } from 'react-icons/tb';
 export const profile = {
   name: 'Rafdy Amestira',
   location: 'Jakarta, Indonesia',
+  // Hero status line; Contact adds the work modes (LinkedIn: Hybrid · Remote).
+  openTo: 'Open to roles across APAC',
   email: 'rafdyamestira@gmail.com',
   photo: '/img/mainprofile.jpg',
   // Cycled by the typing animation in the hero.

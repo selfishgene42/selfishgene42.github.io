@@ -21,7 +21,13 @@ export default function Hero() {
     <section id="top" className="hero">
       <div className="container hero-inner">
         <div className="hero-text" data-reveal>
-          <p className="eyebrow">Based in {profile.location}</p>
+          <p className="eyebrow">
+            <span>Based in {profile.location}</span>
+            <span className="eyebrow-status">
+              <span className="status-dot" aria-hidden="true"></span>
+              {profile.openTo}
+            </span>
+          </p>
           <h1 className="hero-title">{profile.name}</h1>
           <p className="hero-role">
             <span className="sr-only">{rolesText}</span>

@@ -9,7 +9,9 @@ export default function Contact() {
         <SectionTitle index="04" title="Contact" />
 
         <div className="contact-body" data-reveal>
-          <p className="contact-lede">The best way to reach me is by email.</p>
+          <p className="contact-lede">
+            Open to hybrid and remote roles across APAC. The best way to reach me is by email.
+          </p>
           <a className="contact-email" href={`mailto:${profile.email}`}>
             {profile.email}
             <TbArrowUpRight aria-hidden="true" />
