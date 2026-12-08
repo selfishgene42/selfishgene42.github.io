@@ -1,19 +1,27 @@
 import SectionTitle from './SectionTitle';
 
+const facts = [
+  {
+    label: 'Currently',
+    value: 'DevOps/SRE Engineer at Accenture (Business & Integration Senior Arch Analyst)',
+  },
+  { label: 'Focus', value: 'Cloud migration, platform modernization, production stability' },
+  { label: 'Stack', value: 'AWS, Kubernetes, OpenShift, Kong, Redis, Grafana, CI/CD' },
+  { label: 'Certified', value: 'AWS Solutions Architect – Associate' },
+  { label: 'Education', value: 'Computer Engineering, BINUS University' },
+];
+
 export default function About() {
   return (
-    <section id="about" className="about">
+    <section id="about" className="section">
       <div className="container">
-        <SectionTitle title="About" />
+        <SectionTitle index="01" title="About" />
 
-        <div className="row">
-          <div className="col-lg-4" data-aos="fade-right">
-            <img src="/img/mainprofile.jpg" className="img-thumbnail" alt="profile picture" />
-          </div>
-          <div className="col-lg-8 pt-4 pt-lg-0 content" data-aos="fade-left">
-            <h3>Software Engineer &amp; Integration Analyst</h3>
+        <div className="about-grid">
+          <div className="about-text" data-reveal>
+            <p className="about-lead">DevOps/SRE Engineer &amp; AWS Certified Solutions Architect</p>
             <p>
-              I am a Computer Engineering graduate from Binus University, specializing in
+              I am a Computer Engineering graduate from BINUS University, specializing in
               Intelligent Embedded Systems. With a strong foundation in both hardware and
               software design, I am passionate about building smart systems that bridge the
               gap between the physical and digital worlds. I firmly believe that artificial
@@ -21,13 +29,24 @@ export default function About() {
               and improve everyday life.
             </p>
             <p>
-              Currently, I serve as a Business and Integration Architecture Analyst at
-              Accenture in Jakarta, where I focus on system modernization, cloud migration,
-              and platform architecture. I am actively expanding my expertise in DevOps
-              technologies, including Kubernetes and AWS, while also pursuing full-stack web
-              development and data science in my personal time.
+              Today I work as a DevOps/SRE Engineer at Accenture in Jakarta, at the Business
+              &amp; Integration Senior Arch Analyst level. I help enterprise clients move from
+              on-premises infrastructure to the cloud, modernize their platforms with
+              Kubernetes, OpenShift, Kong API Gateway and Redis, and keep production stable
+              through fast incident response and clear observability. I hold the AWS Certified
+              Solutions Architect – Associate certification and have completed Red Hat&apos;s
+              OpenShift developer training.
             </p>
           </div>
+
+          <dl className="facts" data-reveal style={{ '--reveal-delay': '100ms' }}>
+            {facts.map(({ label, value }) => (
+              <div key={label} className="fact">
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </section>

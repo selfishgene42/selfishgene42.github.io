@@ -1,10 +1,10 @@
+import { profile } from '../data/profile';
+
 export default function Footer() {
   return (
-    <footer id="footer">
+    <footer className="site-footer">
       <div className="container">
-        <div className="copyright">
-          &copy; Copyright <span><a href="/">Rafdy Amestira</a></span>
-        </div>
+        <p>&copy; {new Date().getFullYear()} {profile.name}</p>
       </div>
     </footer>
   );

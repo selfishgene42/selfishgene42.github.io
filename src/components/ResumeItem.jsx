@@ -1,17 +1,44 @@
-export default function ResumeItem({ title, period, subtitle, description, responsibilities }) {
+export default function ResumeItem({
+  title,
+  period,
+  subtitle,
+  roles,
+  description,
+  responsibilities,
+  skills,
+}) {
   return (
-    <div className="resume-item">
-      <h4>{title}</h4>
-      <h5>{period}</h5>
-      {subtitle && <p><em>{subtitle}</em></p>}
-      {description && <p>{description}</p>}
-      {responsibilities && (
-        <ul>
-          {responsibilities.map((item, index) => (
-            <li key={index}>{item}</li>
-          ))}
-        </ul>
-      )}
-    </div>
+    <li className="timeline-item" data-reveal>
+      <p className="timeline-period">{period}</p>
+      <div className="timeline-body">
+        <h4 className="timeline-title">{title}</h4>
+        {subtitle && <p className="timeline-subtitle">{subtitle}</p>}
+        {roles && (
+          <ul className="timeline-roles">
+            {roles.map((role) => (
+              <li key={role.name}>
+                <span className="role-name">{role.name}</span>
+                <span className="role-period">{role.period}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+        {description && <p className="timeline-text">{description}</p>}
+        {responsibilities && (
+          <ul className="timeline-list">
+            {responsibilities.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        )}
+        {skills && (
+          <ul className="tags" aria-label="Skills">
+            {skills.map((skill) => (
+              <li key={skill}>{skill}</li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </li>
   );
 }

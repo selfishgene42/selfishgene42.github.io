@@ -1,28 +1,44 @@
 import SectionTitle from './SectionTitle';
 import ResumeItem from './ResumeItem';
-import { education, experience } from '../data/resumeData';
+import { experience, certifications, education, activities } from '../data/resumeData';
+
+function Timeline({ heading, items }) {
+  return (
+    <div className="resume-group">
+      <h3 className="resume-heading" data-reveal>{heading}</h3>
+      <ol className="timeline">
+        {items.map((item) => (
+          <ResumeItem key={`${item.title}-${item.period}`} {...item} />
+        ))}
+      </ol>
+    </div>
+  );
+}
 
 export default function Resume() {
   return (
-    <section id="resume" className="resume">
+    <section id="resume" className="section">
       <div className="container">
-        <SectionTitle title="Resume" />
+        <SectionTitle index="02" title="Resume" />
 
-        <div className="row">
-          <div data-aos="fade-up">
-            <h3 className="resume-title">Education</h3>
-            {education.map((item, index) => (
-              <ResumeItem key={index} {...item} />
-            ))}
-          </div>
+        <Timeline heading="Experience" items={experience} />
 
-          <div data-aos="fade-up" data-aos-delay="100">
-            <h3 className="resume-title">Professional Experience</h3>
-            {experience.map((item, index) => (
-              <ResumeItem key={index} {...item} />
+        <div className="resume-group">
+          <h3 className="resume-heading" data-reveal>Certifications</h3>
+          <ul className="cert-list">
+            {certifications.map(({ name, issuer, date }) => (
+              <li key={name} className="cert" data-reveal>
+                <p className="cert-name">{name}</p>
+                <p className="cert-meta">
+                  {issuer} · {date}
+                </p>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
+
+        <Timeline heading="Education" items={education} />
+        <Timeline heading="Mentoring & Awards" items={activities} />
       </div>
     </section>
   );

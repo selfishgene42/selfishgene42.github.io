@@ -1,11 +1,8 @@
-import { BiHome, BiUser, BiHappy, BiFileBlank, BiEnvelope } from 'react-icons/bi';
-
 const navLinks = [
-  { id: 'hero', label: 'Home', Icon: BiHome },
-  { id: 'about', label: 'About', Icon: BiUser },
-  { id: 'resume', label: 'Resume', Icon: BiHappy },
-  { id: 'project', label: 'Project', Icon: BiFileBlank },
-  { id: 'contact', label: 'Contact', Icon: BiEnvelope },
+  { id: 'about', label: 'About' },
+  { id: 'resume', label: 'Resume' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'contact', label: 'Contact' },
 ];
 
 export default navLinks;

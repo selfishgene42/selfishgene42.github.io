@@ -1,17 +1,19 @@
-export default function ProjectCard({ title, description, Icon, repoUrl, delay }) {
+import { TbArrowUpRight } from 'react-icons/tb';
+
+export default function ProjectCard({ title, description, Icon, repoUrl }) {
   return (
-    <div className="col-lg-4 col-md-6 icon-box" data-aos="fade-up" data-aos-delay={delay}>
-      <div className="icon"><Icon /></div>
-      <h4 className="title"><a href={repoUrl || '#'}>{title}</a></h4>
-      <p className="description">
-        {description}
-        {repoUrl && (
-          <>
-            <br />
-            <a href={repoUrl} target="_blank" rel="noopener noreferrer">Repository</a>
-          </>
-        )}
-      </p>
-    </div>
+    <article className="card">
+      <div className="card-icon" aria-hidden="true">
+        <Icon />
+      </div>
+      <h3 className="card-title">{title}</h3>
+      <p className="card-text">{description}</p>
+      {repoUrl && (
+        <a className="card-link" href={repoUrl} target="_blank" rel="noopener noreferrer">
+          View repository <TbArrowUpRight aria-hidden="true" />
+          <span className="sr-only"> for {title} (opens in a new tab)</span>
+        </a>
+      )}
+    </article>
   );
 }

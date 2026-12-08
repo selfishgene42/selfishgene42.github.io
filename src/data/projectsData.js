@@ -1,53 +1,47 @@
-import { FaRobot, FaHeartbeat, FaHome, FaDesktop, FaHelicopter, FaEye } from 'react-icons/fa';
+import { TbRobot, TbHeartbeat, TbSmartHome, TbGauge, TbDrone, TbFaceId } from 'react-icons/tb';
 
 const projects = [
   {
     title: 'Holonomic Robot',
-    Icon: FaRobot,
+    Icon: TbRobot,
     description:
       'Three-wheeled omnidirectional robot utilizing kiwi drive kinematics for full-range motion control. Wirelessly operated via a Nintendo Nunchuck controller over Bluetooth.',
-    repoUrl: 'https://github.com/arafdy/holonomicrorobot',
-    delay: 0,
+    repoUrl: 'https://github.com/selfishgene42/holonomicrorobot',
   },
   {
     title: 'IoT ECG Monitor',
-    Icon: FaHeartbeat,
+    Icon: TbHeartbeat,
     description:
       'Real-time electrocardiogram monitoring system built with MQTT messaging protocol. Streams live ECG data to a web dashboard, enabling remote patient monitoring for healthcare providers.',
-    repoUrl: 'https://github.com/arafdy/esp32_ad8232',
-    delay: 100,
+    repoUrl: 'https://github.com/selfishgene42/Realtime-Heart-Monitor',
   },
   {
     title: 'MQTT Smart Home',
-    Icon: FaHome,
+    Icon: TbSmartHome,
     description:
       'Home automation system leveraging MQTT as the messaging protocol to achieve low-latency device control and seamless inter-device communication.',
     repoUrl: null,
-    delay: 200,
   },
   {
     title: 'Smart Power Meter',
-    Icon: FaDesktop,
+    Icon: TbGauge,
     description:
       'IoT-enabled power monitoring device with a real-time dashboard for tracking voltage, power consumption, and electricity costs. Designed for on-grid solar installations to measure energy savings.',
     repoUrl: null,
-    delay: 300,
   },
   {
     title: 'Ultra Long Range Drone',
-    Icon: FaHelicopter,
+    Icon: TbDrone,
     description:
       '4G-connected drone system that eliminates traditional range limitations by utilizing cellular data networks for telemetry and control, enabling extended-range autonomous flights.',
     repoUrl: null,
-    delay: 400,
   },
   {
     title: 'Face Recognition System',
-    Icon: FaEye,
+    Icon: TbFaceId,
     description:
       'Computer vision application implementing K-Nearest Neighbors (KNN) algorithm for facial recognition. Applicable to attendance tracking, access control, and security systems.',
-    repoUrl: null,
-    delay: 500,
+    repoUrl: 'https://github.com/selfishgene42/facerecognition',
   },
 ];
 

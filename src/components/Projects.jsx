@@ -4,15 +4,18 @@ import projects from '../data/projectsData';
 
 export default function Projects() {
   return (
-    <section id="project" className="services">
+    <section id="projects" className="section">
       <div className="container">
-        <SectionTitle title="Project Experience" />
+        <SectionTitle index="03" title="Projects" />
 
-        <div className="row">
+        <ul className="project-grid">
           {projects.map((project, index) => (
-            <ProjectCard key={index} {...project} />
+            // Stagger the reveal across each row of three.
+            <li key={project.title} data-reveal style={{ '--reveal-delay': `${(index % 3) * 90}ms` }}>
+              <ProjectCard {...project} />
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

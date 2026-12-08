@@ -1,33 +1,27 @@
 import { useState, useEffect } from 'react';
-import { FaChevronUp } from 'react-icons/fa';
+import { TbArrowUp } from 'react-icons/tb';
 
 export default function BackToTop() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    function handleScroll() {
-      setVisible(window.scrollY > 100);
+    function onScroll() {
+      setVisible(window.scrollY > 600);
     }
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
-
-  function scrollToTop() {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
 
   return (
     <a
-      href="#"
-      className="back-to-top"
-      style={{ display: visible ? 'block' : 'none' }}
-      onClick={(e) => {
-        e.preventDefault();
-        scrollToTop();
-      }}
+      href="#top"
+      className={`back-to-top${visible ? ' is-visible' : ''}`}
+      aria-label="Back to top"
+      aria-hidden={!visible}
+      tabIndex={visible ? undefined : -1}
     >
-      <FaChevronUp />
+      <TbArrowUp />
     </a>
   );
 }

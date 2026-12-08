@@ -1,22 +1,57 @@
 import { useRef } from 'react';
+import { TbArrowRight } from 'react-icons/tb';
+import { profile } from '../data/profile';
 import useTyped from '../hooks/useTyped';
+
+// Static version of the typed line for screen readers.
+const rolesText = `I'm ${profile.roles.join(', ').replace(/, (?=[^,]*$)/, ' and ')}`;
 
 export default function Hero() {
   const typedRef = useRef(null);
 
   useTyped(typedRef, {
-    strings: ['a Software Engineer', 'an Integration Analyst', 'an IoT Developer'],
+    strings: profile.roles,
     loop: true,
-    typeSpeed: 100,
-    backSpeed: 50,
-    backDelay: 2000,
+    typeSpeed: 70,
+    backSpeed: 35,
+    backDelay: 2200,
   });
 
   return (
-    <section id="hero" className="d-flex flex-column justify-content-center align-items-center">
-      <div className="hero-container" data-aos="fade-in">
-        <h1>Rafdy Amestira</h1>
-        <p>I&apos;m <span ref={typedRef}></span></p>
+    <section id="top" className="hero">
+      <div className="container hero-inner">
+        <div className="hero-text" data-reveal>
+          <p className="eyebrow">Based in {profile.location}</p>
+          <h1 className="hero-title">{profile.name}</h1>
+          <p className="hero-role">
+            <span className="sr-only">{rolesText}</span>
+            <span aria-hidden="true">
+              I&apos;m <span ref={typedRef} className="typed"></span>
+            </span>
+          </p>
+          <p className="hero-lede">
+            Senior DevOps/SRE engineer at Accenture, focused on cloud migration, platform
+            modernization and keeping production stable. Roots in embedded systems and IoT.
+          </p>
+          <div className="hero-actions">
+            <a className="btn btn-primary" href="#projects">
+              View projects <TbArrowRight aria-hidden="true" />
+            </a>
+            <a className="btn btn-ghost" href="#contact">
+              Get in touch
+            </a>
+          </div>
+        </div>
+
+        <figure className="hero-portrait" data-reveal style={{ '--reveal-delay': '120ms' }}>
+          <img
+            src={profile.photo}
+            alt={`Portrait of ${profile.name}`}
+            width="800"
+            height="800"
+            fetchPriority="high"
+          />
+        </figure>
       </div>
     </section>
   );

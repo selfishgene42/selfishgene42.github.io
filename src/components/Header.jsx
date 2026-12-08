@@ -1,70 +1,81 @@
-import { useState } from 'react';
-import { BiLogoGithub, BiLogoLinkedin } from 'react-icons/bi';
-import { FaBars, FaTimes } from 'react-icons/fa';
+import { useEffect, useState } from 'react';
+import { TbMenu2, TbX } from 'react-icons/tb';
 import navLinks from '../data/navLinks';
+import { profile, socialLinks } from '../data/profile';
 import useScrollSpy from '../hooks/useScrollSpy';
 
-const sectionIds = navLinks.map((link) => link.id);
+// 'top' is the hero; it has no nav link, so nothing is highlighted there.
+const sectionIds = ['top', ...navLinks.map((link) => link.id)];
 
 export default function Header() {
-  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const activeId = useScrollSpy(sectionIds);
 
-  function toggleMobileNav() {
-    setMobileNavOpen((prev) => !prev);
-    document.body.classList.toggle('mobile-nav-active');
-  }
-
-  function closeMobileNav() {
-    setMobileNavOpen(false);
-    document.body.classList.remove('mobile-nav-active');
-  }
-
-  function handleNavClick(e, id) {
-    e.preventDefault();
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-      closeMobileNav();
+  useEffect(() => {
+    function onScroll() {
+      setScrolled(window.scrollY > 8);
     }
-  }
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    function onKey(e) {
+      if (e.key === 'Escape') setMenuOpen(false);
+    }
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
+
+  const closeMenu = () => setMenuOpen(false);
 
   return (
-    <>
-      <button
-        type="button"
-        className="mobile-nav-toggle d-xl-none"
-        onClick={toggleMobileNav}
-      >
-        {mobileNavOpen ? <FaTimes /> : <FaBars />}
-      </button>
+    <header className={`site-header${scrolled ? ' is-scrolled' : ''}${menuOpen ? ' is-open' : ''}`}>
+      <div className="container header-inner">
+        <a href="#top" className="brand" onClick={closeMenu}>
+          {profile.name}
+        </a>
 
-      <header id="header">
-        <div className="d-flex flex-column">
-          <div className="profile">
-            <div className="social-links mt-3 text-center">
-              <a href="https://github.com/arafdy" target="_blank" rel="noopener noreferrer">
-                <BiLogoGithub />
-              </a>
-              <a href="https://www.linkedin.com/in/arafdy" target="_blank" rel="noopener noreferrer">
-                <BiLogoLinkedin />
-              </a>
-            </div>
-          </div>
+        <button
+          type="button"
+          className="menu-toggle"
+          aria-expanded={menuOpen}
+          aria-controls="site-nav"
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {menuOpen ? <TbX /> : <TbMenu2 />}
+        </button>
 
-          <nav className="nav-menu">
-            <ul>
-              {navLinks.map(({ id, label, Icon }) => (
-                <li key={id} className={activeId === id ? 'active' : ''}>
-                  <a href={`#${id}`} onClick={(e) => handleNavClick(e, id)}>
-                    <Icon /> <span>{label}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </div>
-      </header>
-    </>
+        <nav id="site-nav" className="site-nav" aria-label="Primary">
+          <ul className="nav-list">
+            {navLinks.map(({ id, label }) => (
+              <li key={id}>
+                <a
+                  href={`#${id}`}
+                  className={activeId === id ? 'is-active' : undefined}
+                  aria-current={activeId === id ? 'true' : undefined}
+                  onClick={closeMenu}
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <ul className="nav-social">
+            {socialLinks.map(({ label, url, Icon }) => (
+              <li key={label}>
+                <a href={url} target="_blank" rel="noopener noreferrer" aria-label={label}>
+                  <Icon />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
   );
 }
