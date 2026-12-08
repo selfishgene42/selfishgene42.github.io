@@ -1,4 +1,4 @@
-import { TbBrandGithub, TbBrandLinkedin } from 'react-icons/tb';
+import { TbBrandDiscord, TbBrandGithub, TbBrandLinkedin } from 'react-icons/tb';
 
 export const profile = {
   name: 'Rafdy Amestira',
@@ -13,4 +13,6 @@ export const profile = {
 export const socialLinks = [
   { label: 'GitHub', url: 'https://github.com/selfishgene42', Icon: TbBrandGithub },
   { label: 'LinkedIn', url: 'https://www.linkedin.com/in/arafdy', Icon: TbBrandLinkedin },
+  // Discord profile URLs need the numeric user ID, not the username.
+  { label: 'Discord', url: 'https://discord.com/users/426360756167245835', Icon: TbBrandDiscord },
 ];
